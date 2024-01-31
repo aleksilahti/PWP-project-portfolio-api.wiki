@@ -133,7 +133,23 @@ Describe at least one client and one service that could use your Web API. You mu
 
 ---
 
-:pencil2: *Write your text here*
+Client
+
+A company subcontracts their employees to other companies. This API could exist as a part of their customer facing sales site. All the employees would document their personal and/or publicly available projects in a portal that would use the create/modify endpoints of this API. 
+
+The sales website would then in turn have an interconnected projects and employee pages.  Customer can look up the types of people they need to hire based on their personal characteristics(Senior developer, PO, Architect) and then click on their profile. Once their profile opens the project portfolio API would be queried and the employees projects would be depicted on their profile under portfolio. The customer would then be able to explore the types of projects that employee has been a part of.
+
+On the other hand if the customer knows they need someone with specific technology knowledge they can look at the projects view and query all projects based on a tag or tags. Once they find a relevant project they can look at the owner/collaborators and then move to their employee page to possibly hire that individual.
+
+
+
+Service
+
+A company might want to get warnings and keep logs about the status of their projects. Let’s imagine a house building company that stores each house project in this API. Each house project would then have sub-projects( foundation, walls, roof, electrical, plumbing ). 
+
+A projectStatusWarningService could query our API  based on when a project is expected to be in a certain status(eg. done). If the status is in the expected state, nothing is done, but if not a text message is sent to the project manager about the possible timeline breach.
+
+Additionally our API could emit an event each time the status is changed(A Kafka event for example). A logging service would then listen to these events and create a log entry about the change. This service would then be able to provide a timeline that can be used to track a projects progress. 
 
 
 
@@ -163,7 +179,7 @@ The purpose of this task is to get more familiar with what an API is. This will 
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|all|Aleksi Lahti|1hr| 
+|all|Aleksi Lahti|3hrs| 
 |||| 
 |||| 
 |||| 

@@ -93,7 +93,29 @@ This section is important because it outlines the concepts that you will later i
 
 ---
 
-:pencil2: *Write your text here and draw the diagram*
+PPA API will provide the user different endpoints for creating, modifying and querying projects contained in its database. 
+
+Project{}
+The main concept of the API is the Project object, which can have relations to other projects. For example a project can have one parent project and multiple children projects that allows a single non-technical project entry to have multiple more detailed/technical project entries which in turn might have even more projects. Ex. Chat application project could contain chat-app-backend and chat-app-frontend projects. Furthermore chat-app-backend can have as children user-microservice, chat-microservice, attachment-microservice, etc.
+
+
+Key resources
+
+Project owner(User):  A unique id identifies the owner of the project. The owner is the only one who can by default modify the project. Owner can be changed by admin. Owner(user) can be an additional table in the same db as the project or an external identity provider.
+
+Collaborators list: A list of unique collaborator Id’s. This id for the purposes of this API implementation will be a UserId referring to a user in the same way as project owner. In the future this could also be an id referring to a collaborator object in another db table or a collaborator-microservice. This would allow collaborators to be Users of this API, a link to someones GitHub page, company, or just a string. 
+
+Tags list: A list of unique strings. This is one of the main ways the API is queried in addition to UserId. Often a person querying this API will be interested in projects containing certain keywords and the API will provide an endpoint for querying all tags that exist in the database and then the user can query the projects based on a tag.
+
+Visibility: Owners of projects may want their projects to only be accessible to certain users of the API. The planned options are public, private and protected. This will most likely translate to everyone, authenticated users, owner only. But this may be subject to change as adding USER_ROLE based visibility options is a real possibility. This way project visibility can be for a certain group of users detailed in a user management service. This field would then contain a list of USER_ROLES that are allowed to access it.
+
+Parent: An Id of another project.
+Children: A list of children project id’s
+
+Other basic data fields: Name, description, imageUrls[], startDate, EndDate, Status, probably others…
+
+
+TODO: Add diagram
 
 ---
 

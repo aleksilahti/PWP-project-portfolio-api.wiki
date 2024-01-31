@@ -60,8 +60,10 @@ A really short version of an overview for the RESTful Web API could be:
 
 ---
 
-The portfolio project API offers users the functionality to manage and document their projects for portfolio purposes. The API will support creation and modification of individual projects. Each project may have one owner and multiple collaborators who may or may not have the ability to modify the project through the API. Users can make their projects public, private or protected depending if they want their project to be available for other un-authenticated users, authenticated users or only themselves. 
-Imagine a company that subcontract their employees to other companies. This API could exist as a part of their websites tech stack. All the employees could document their personal and/or publicly available projects to the API so a potential employer can easily view the capabilities of each employee through their project portfolio. Additionally an individual developer might also use this API for the same purpose on their own website. 
+The portfolio project API offers users the functionality to manage and document their projects for portfolio purposes. The API will support creation and modification of individual projects. Each project may have one owner and multiple collaborators who may or may not have the ability to modify the project through the API. Users can make their projects public, private or protected depending if they want their project to be available for other un-authenticated users, authenticated users or only themselves.
+
+Imagine a company that subcontract their employees to other companies. This API could exist as a part of their websites tech stack. All the employees could document their personal and/or publicly available projects to the API so a potential employer can easily view the capabilities of each employee through their project portfolio. Additionally an individual developer might also use this API for the same purpose on their own website.
+
 As the API will be quite generic it could also be used by any company to document their project portfolio(houses the have built, products created, etc).
 
 ---

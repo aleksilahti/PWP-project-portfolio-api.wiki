@@ -20,7 +20,7 @@ export class PortfolioProjectListComponent {
 
   public projects: Project[] = [];
   public availableFilters: string[] = ['Finished', 'On hold', 'Active', 'Inactive' ];
-  public filters: string[] = [];
+  public selectedFilters: string[] = [];
   private projectCache: Project[] = [];
 
   ngOnInit(): void {
@@ -43,14 +43,14 @@ export class PortfolioProjectListComponent {
   }
 
   public filterIsSelected(filter:string): boolean{
-    if(this.filters.some(f => f === filter)){
+    if(this.selectedFilters.some(f => f === filter)){
       return true;
     }
     return false;
   }
 
   public toggleFilter(filter:string): void {
-    if(this.filters.some(f => f === filter)){
+    if(this.filterIsSelected(filter)){
       this.removeFilter(filter);
     } else {
       this.addFilter(filter);
@@ -58,28 +58,26 @@ export class PortfolioProjectListComponent {
     this.filterProjects();
   }
 
-  private addFilter(filter:string): void{
-    console.log("Adding filter: " + filter)
-    this.filters.push(filter)
-    console.log(this.filters);
+  public addFilter(filter:string): void{
+    this.filterIsSelected(filter) === false ? this.selectedFilters.push(filter) : console.log("Filter already exists");
   };
 
   private removeFilter(filter:string) {
     console.log("Removing filter: " + filter)
-    let index = this.filters.indexOf(filter);
-    this.filters.splice(index, 1);
+    let index = this.selectedFilters.indexOf(filter);
+    this.selectedFilters.splice(index, 1);
   }
 
   private filterProjects() {
     console.log("Filtering projects")
-    console.log(this.filters);
-    console.log(this.filters.length === 0)
+    console.log(this.selectedFilters);
+    console.log(this.selectedFilters.length === 0)
     let projects: Project[] = [];
-    if(this.filters.length === 0){
+    if(this.selectedFilters.length === 0){
       this.projects = this.projectCache
       return;
     }
-    for(let filter of this.filters){
+    for(let filter of this.selectedFilters){
       this.projectCache.forEach((project) => {
         if(!projects.includes(project)){
           if(project.tags?.some(f => f === filter) || project.status === filter){

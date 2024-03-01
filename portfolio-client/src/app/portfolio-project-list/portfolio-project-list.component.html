@@ -1,7 +1,6 @@
-<ul class="portfolio-cards">
+<ul class="portfolio-cards" color="secondary">
     <div class="filters-bar">
         <mat-chip-listbox multiple aria-label="Filter selection">
-            <span>Filter by tag/status:</span>
             <mat-chip-option
             *ngFor="let filter of availableFilters" 
             (click)="toggleFilter(filter)" 
@@ -14,6 +13,6 @@
         
     </div>
     <div *ngFor="let project of this.projects">
-        <project-card  [project]="project"></project-card>
+        <project-card  [project]="project" [filters]="selectedFilters" (filterEvent)="toggleFilter($event)"></project-card>
     </div>
 </ul>

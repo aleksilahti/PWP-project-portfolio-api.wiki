@@ -1,11 +1,19 @@
 .card
     width: 500px
     margin: 2vh 1vw
+    background-color: black
+    color: white
+    border: 0.2rem solid green
 
 
 .header-image 
   background-image: url('https://material.angular.io/assets/img/examples/shiba1.jpg')
   background-size: cover
+  width: 4rem
+  height: 4rem
+
+mat-card-header
+    cursor: pointer
 
 mat-card-title
     color: white
@@ -16,11 +24,14 @@ mat-card-content
 
 img
     margin: 1vh 0
+    cursor: pointer
 
 mat-card-actions
-    max-width: 90%
+    max-width: 100%
     display: flex
     flex-wrap: wrap
+    justify-content: left
+    margin: 0 auto
 
 mat-chip
     margin: 2px 2px
@@ -28,3 +39,18 @@ mat-chip
 mat-icon 
     font-size: 1.6rem
     justify-content: center
+
+.green-border
+    border: 0.2rem solid green
+
+.active
+    color: green
+
+.inactive
+    color: yellow
+
+.on-hold
+    color: red
+
+.finished
+    color: blue

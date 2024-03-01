@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Project } from '../../interfaces/project';
 import { MatCardModule } from '@angular/material/card';
@@ -15,4 +15,14 @@ import { MatIconModule } from '@angular/material/icon';
 })
 export class ProjectCardComponent {
   @Input({ required: true }) project!: Project;
+  @Input({ required: false }) filters: string[] = [];
+  @Output() filterEvent = new EventEmitter<string>();
+
+  toggleFilter(filter: string): void {
+    this.filterEvent.emit(filter);
+  }
+
+  navigateToProjectPage() {
+    console.log('Navigating to project page' + this.project.id);
+  }
 }

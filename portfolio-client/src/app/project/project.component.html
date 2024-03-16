@@ -1,0 +1,12 @@
+<div *ngIf="(project$ | async) as project">
+    {{project.name}}
+    {{project.short_description}}
+    {{project.long_description}}
+    {{project.imageUrl}}
+    {{project.tags}}
+    {{project.status}}
+    <div *ngFor="let tag of project.tags">
+        <p>{{tag}}</p>
+    </div>
+</div>
+

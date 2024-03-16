@@ -5,7 +5,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { UserService } from './services/user-service/user.service';
+import { UserService } from '../services/user-service/user.service';
 
 @Component({
   selector: 'app-toolbar',

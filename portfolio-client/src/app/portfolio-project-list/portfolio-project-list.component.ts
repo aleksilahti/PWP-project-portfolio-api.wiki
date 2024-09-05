@@ -4,11 +4,12 @@ import { PortfolioProjectService } from '../portfolio-project.service';
 import { ProjectCardComponent } from './project-card/project-card.component';
 import { Project } from '../interfaces/project';
 import { MatChipsModule } from '@angular/material/chips';
+import { FooterComponent } from '../footer/footer.component';
 
 @Component({
   selector: 'app-portfolio-project-list',
   standalone: true,
-  imports: [CommonModule, ProjectCardComponent, MatChipsModule],
+  imports: [CommonModule, ProjectCardComponent, MatChipsModule, FooterComponent],
   templateUrl: './portfolio-project-list.component.html',
   styleUrl: './portfolio-project-list.component.sass'
 })

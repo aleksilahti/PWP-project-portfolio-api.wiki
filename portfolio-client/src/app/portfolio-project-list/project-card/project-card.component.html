@@ -2,11 +2,13 @@
     <mat-card-header (click)="navigateToProjectPage()">
       <div mat-card-avatar class="header-image"></div>
       <mat-card-title>
+        {{project.name}}
+        <span class="spacer"></span>
         <mat-icon class="finished" *ngIf="project.status === 'Finished'" matTooltip="{{project.status}}" aria-hidden="false" aria-label="Done icon" fontIcon="done"></mat-icon> 
         <mat-icon class="active" *ngIf="project.status === 'Active'" matTooltip="{{project.status}}" aria-hidden="false" aria-label="Cached icon" fontIcon="cached"></mat-icon>
         <mat-icon class="on-hold" *ngIf="project.status === 'On hold'" matTooltip="{{project.status}}" aria-hidden="false" aria-label="Blocked icon" fontIcon="blocked"></mat-icon>
         <mat-icon class="inactive" *ngIf="project.status === 'Inactive'" matTooltip="{{project.status}}" aria-hidden="false" aria-label="History icon" fontIcon="history"></mat-icon>
-        {{project.name}}</mat-card-title>
+      </mat-card-title>
       <mat-card-subtitle>{{project.short_description}}</mat-card-subtitle>
     </mat-card-header>
     <mat-card-actions >

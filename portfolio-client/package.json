@@ -8,7 +8,7 @@
     "start:ppa-local": "ng serve",
     "start:ppa-deployed": "ng serve",
     "build": "ng build",
-    "build:prod": "ng build --production",
+    "build:prod": "ng build --configuration production",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },
